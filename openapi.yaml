@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: Notes API (Bitrix D7)
+  version: 1.0.0
+servers:
+  - url: /
+paths:
+  /api/notes:
+    get:
+      summary: List notes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Note' }
+    post:
+      summary: Create note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NoteInput' }
+      responses:
+        '200':
+          description: Created (Bitrix AjaxJson)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+  /api/notes/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      summary: Get note
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+    put:
+      summary: Update note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NoteInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+    delete:
+      summary: Delete note
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: deleted }
+components:
+  schemas:
+    Note:
+      type: object
+      properties:
+        ID: { type: integer, example: 1 }
+        TITLE: { type: string, example: Test }
+        CONTENT: { type: string, example: Hello }
+        CREATED_AT: { type: string }
+        UPDATED_AT: { type: string }
+    NoteInput:
+      type: object
+      required: [title, content]
+      properties:
+        title: { type: string, maxLength: 255 }
+        content: { type: string, maxLength: 5000 }
